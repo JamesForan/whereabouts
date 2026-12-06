@@ -16,7 +16,7 @@ update=false
 
 stubs=$(mktemp -d)
 trap 'rm -rf "$stubs"' EXIT
-mkdir "$stubs/bin" "$stubs/cache"
+mkdir "$stubs/bin" "$stubs/cache" "$stubs/state"
 
 cat >"$stubs/bin/hyprctl" <<'STUB'
 #!/bin/bash
@@ -54,7 +54,13 @@ for dir in "$here"/fixtures/*/; do
     mkdir -p "$stubs/cache/omarchy"
     cp "$dir/keybindings.records" "$stubs/cache/omarchy/keybindings-test.records"
   fi
-  if ! out=$(FIXTURE=$dir XDG_CACHE_HOME=$stubs/cache PATH="$stubs/bin:$PATH" "$here/../window-list" 2>&1 | jq . 2>&1); then
+  # And Omarchy's per-monitor workspace blocks (default/hypr/monitor-workspaces.lua).
+  rm -rf "$stubs/state/omarchy"
+  if [[ -f $dir/monitor-workspaces ]]; then
+    mkdir -p "$stubs/state/omarchy"
+    cp "$dir/monitor-workspaces" "$stubs/state/omarchy/monitor-workspaces"
+  fi
+  if ! out=$(FIXTURE=$dir XDG_CACHE_HOME=$stubs/cache XDG_STATE_HOME=$stubs/state PATH="$stubs/bin:$PATH" "$here/../window-list" 2>&1 | jq . 2>&1); then
     echo "FAIL $case: window-list errored"
     printf '%s\n' "$out" | sed 's/^/  /'
     failed=1

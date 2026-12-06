@@ -1,0 +1,260 @@
+[
+  {
+    "address": "0x5564b36da340",
+    "mapped": true,
+    "hidden": false,
+    "visible": true,
+    "acceptsInput": true,
+    "at": [
+      21,
+      21
+    ],
+    "size": [
+      294,
+      416
+    ],
+    "workspace": {
+      "id": 1,
+      "name": "1"
+    },
+    "floating": false,
+    "monitor": 0,
+    "class": "test-term",
+    "title": "Laptop one",
+    "initialClass": "test-term",
+    "initialTitle": "Laptop one",
+    "pid": 110,
+    "xwayland": false,
+    "pinned": false,
+    "pinFullscreened": false,
+    "fullscreen": 0,
+    "fullscreenClient": 0,
+    "fullscreenHandler": "default",
+    "allowedOverFullscreen": true,
+    "grouped": [],
+    "tags": [],
+    "swallowing": "0x0",
+    "focusHistoryID": 5,
+    "inhibitingIdle": false,
+    "xdgTag": "",
+    "xdgDescription": "",
+    "contentType": "none",
+    "tearingHint": false,
+    "stableId": "18000002"
+  },
+  {
+    "address": "0x5564b36ba980",
+    "mapped": true,
+    "hidden": false,
+    "visible": true,
+    "acceptsInput": true,
+    "at": [
+      21,
+      21
+    ],
+    "size": [
+      294,
+      416
+    ],
+    "workspace": {
+      "id": 3,
+      "name": "3"
+    },
+    "floating": false,
+    "monitor": 0,
+    "class": "test-term",
+    "title": "Laptop three",
+    "initialClass": "test-term",
+    "initialTitle": "Laptop three",
+    "pid": 112,
+    "xwayland": false,
+    "pinned": false,
+    "pinFullscreened": false,
+    "fullscreen": 0,
+    "fullscreenClient": 0,
+    "fullscreenHandler": "default",
+    "allowedOverFullscreen": true,
+    "grouped": [],
+    "tags": [],
+    "swallowing": "0x0",
+    "focusHistoryID": 4,
+    "inhibitingIdle": false,
+    "xdgTag": "",
+    "xdgDescription": "",
+    "contentType": "none",
+    "tearingHint": false,
+    "stableId": "18000003"
+  },
+  {
+    "address": "0x5564b372dda0",
+    "mapped": true,
+    "hidden": false,
+    "visible": true,
+    "acceptsInput": true,
+    "at": [
+      357,
+      21
+    ],
+    "size": [
+      918,
+      498
+    ],
+    "workspace": {
+      "id": 11,
+      "name": "11"
+    },
+    "floating": false,
+    "monitor": 1,
+    "class": "test-term",
+    "title": "Second one",
+    "initialClass": "test-term",
+    "initialTitle": "Second one",
+    "pid": 110,
+    "xwayland": false,
+    "pinned": false,
+    "pinFullscreened": false,
+    "fullscreen": 0,
+    "fullscreenClient": 0,
+    "fullscreenHandler": "default",
+    "allowedOverFullscreen": true,
+    "grouped": [],
+    "tags": [],
+    "swallowing": "0x0",
+    "focusHistoryID": 3,
+    "inhibitingIdle": false,
+    "xdgTag": "",
+    "xdgDescription": "",
+    "contentType": "none",
+    "tearingHint": false,
+    "stableId": "18000004"
+  },
+  {
+    "address": "0x5564b3a55cf0",
+    "mapped": true,
+    "hidden": false,
+    "visible": true,
+    "acceptsInput": true,
+    "at": [
+      357,
+      21
+    ],
+    "size": [
+      453,
+      498
+    ],
+    "workspace": {
+      "id": 12,
+      "name": "12"
+    },
+    "floating": false,
+    "monitor": 1,
+    "class": "test-term",
+    "title": "Second two a",
+    "initialClass": "test-term",
+    "initialTitle": "Second two a",
+    "pid": 112,
+    "xwayland": false,
+    "pinned": false,
+    "pinFullscreened": false,
+    "fullscreen": 0,
+    "fullscreenClient": 0,
+    "fullscreenHandler": "default",
+    "allowedOverFullscreen": true,
+    "grouped": [],
+    "tags": [],
+    "swallowing": "0x0",
+    "focusHistoryID": 2,
+    "inhibitingIdle": false,
+    "xdgTag": "",
+    "xdgDescription": "",
+    "contentType": "none",
+    "tearingHint": false,
+    "stableId": "18000005"
+  },
+  {
+    "address": "0x5564b3a642f0",
+    "mapped": true,
+    "hidden": false,
+    "visible": true,
+    "acceptsInput": true,
+    "at": [
+      822,
+      21
+    ],
+    "size": [
+      453,
+      498
+    ],
+    "workspace": {
+      "id": 12,
+      "name": "12"
+    },
+    "floating": false,
+    "monitor": 1,
+    "class": "test-term",
+    "title": "Second two b",
+    "initialClass": "test-term",
+    "initialTitle": "Second two b",
+    "pid": 112,
+    "xwayland": false,
+    "pinned": false,
+    "pinFullscreened": false,
+    "fullscreen": 0,
+    "fullscreenClient": 0,
+    "fullscreenHandler": "default",
+    "allowedOverFullscreen": true,
+    "grouped": [],
+    "tags": [],
+    "swallowing": "0x0",
+    "focusHistoryID": 1,
+    "inhibitingIdle": false,
+    "xdgTag": "",
+    "xdgDescription": "",
+    "contentType": "none",
+    "tearingHint": false,
+    "stableId": "18000006"
+  },
+  {
+    "address": "0x5564b3a94b10",
+    "mapped": true,
+    "hidden": false,
+    "visible": true,
+    "acceptsInput": true,
+    "at": [
+      357,
+      21
+    ],
+    "size": [
+      918,
+      498
+    ],
+    "workspace": {
+      "id": 14,
+      "name": "14"
+    },
+    "floating": false,
+    "monitor": 1,
+    "class": "test-term",
+    "title": "Second four",
+    "initialClass": "test-term",
+    "initialTitle": "Second four",
+    "pid": 111,
+    "xwayland": false,
+    "pinned": false,
+    "pinFullscreened": false,
+    "fullscreen": 0,
+    "fullscreenClient": 0,
+    "fullscreenHandler": "default",
+    "allowedOverFullscreen": true,
+    "grouped": [],
+    "tags": [],
+    "swallowing": "0x0",
+    "focusHistoryID": 0,
+    "inhibitingIdle": false,
+    "xdgTag": "",
+    "xdgDescription": "",
+    "contentType": "none",
+    "tearingHint": false,
+    "stableId": "18000007"
+  }
+]

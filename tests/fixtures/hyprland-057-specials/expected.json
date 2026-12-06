@@ -1,0 +1,193 @@
+{
+  "groups": [
+    {
+      "key": "1",
+      "shortcut": "SUPER + 1",
+      "workspace": "1",
+      "title": "Workspace 1",
+      "monitor": "Laptop",
+      "layout": "dwindle",
+      "current": false,
+      "empty": false,
+      "order": 1,
+      "windows": [
+        {
+          "app": "Slack",
+          "icon": "",
+          "title": "general - Acme",
+          "address": "0x0006",
+          "state": "",
+          "class": "slack ",
+          "onScreen": true
+        },
+        {
+          "app": "Calculator",
+          "icon": "󰣆",
+          "title": "Calculator",
+          "address": "0xfloat",
+          "state": "floating",
+          "class": "org.gnome.calculator org.gnome.calculator",
+          "onScreen": true
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "shortcut": "",
+      "workspace": "2",
+      "title": "Workspace 2",
+      "monitor": "Laptop",
+      "layout": "",
+      "current": false,
+      "empty": true,
+      "order": 2,
+      "windows": []
+    },
+    {
+      "key": "3",
+      "shortcut": "",
+      "workspace": "3",
+      "title": "Workspace 3",
+      "monitor": "",
+      "layout": "",
+      "current": false,
+      "empty": true,
+      "order": 3,
+      "windows": []
+    },
+    {
+      "key": "4",
+      "shortcut": "",
+      "workspace": "4",
+      "title": "Workspace 4",
+      "monitor": "LG",
+      "layout": "dwindle",
+      "current": true,
+      "empty": false,
+      "order": 4,
+      "windows": [
+        {
+          "app": "Firefox",
+          "icon": "",
+          "title": "Release notes",
+          "address": "0x0007",
+          "state": "",
+          "class": "firefox ",
+          "onScreen": true
+        }
+      ]
+    },
+    {
+      "key": "",
+      "shortcut": "SUPER + N",
+      "workspace": "special:notes",
+      "title": "Notes",
+      "monitor": "",
+      "layout": "",
+      "current": false,
+      "empty": false,
+      "order": 1100,
+      "windows": [
+        {
+          "app": "Amplenote",
+          "icon": "󰖟",
+          "title": "Notes - Amplenote",
+          "appIcon": "amplenote",
+          "address": "0xnotes",
+          "state": "",
+          "class": "chrome-www.amplenote.com__notes-default chrome-www.amplenote.com__notes-default",
+          "onScreen": true
+        }
+      ]
+    },
+    {
+      "key": "",
+      "shortcut": "SUPER + `",
+      "workspace": "special:terminal",
+      "title": "Terminal",
+      "monitor": "",
+      "layout": "",
+      "current": false,
+      "empty": false,
+      "order": 1101,
+      "windows": [
+        {
+          "app": "Terminal",
+          "icon": "",
+          "title": "claude",
+          "address": "0x0008",
+          "state": "",
+          "class": "foot ",
+          "onScreen": true
+        },
+        {
+          "app": "Terminal",
+          "icon": "",
+          "title": "foot",
+          "address": "0xdrop",
+          "state": "",
+          "class": "dropdown-terminal dropdown-terminal",
+          "onScreen": true
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "key": "1",
+      "workspace": "1",
+      "title": "Workspace 1",
+      "monitor": "Laptop"
+    },
+    {
+      "key": "2",
+      "workspace": "2",
+      "title": "Workspace 2",
+      "monitor": "Laptop"
+    },
+    {
+      "key": "4",
+      "workspace": "4",
+      "title": "Workspace 4",
+      "monitor": "LG"
+    },
+    {
+      "key": "S",
+      "workspace": "special:scratchpad",
+      "title": "Scratchpad",
+      "monitor": ""
+    }
+  ],
+  "binds": [
+    {
+      "id": "SUPER + S",
+      "keys": "SUPER + S",
+      "desc": "Toggle scratchpad"
+    },
+    {
+      "id": "SUPER + N",
+      "keys": "SUPER + N",
+      "desc": "Notes (Amplenote drop-down)"
+    },
+    {
+      "id": "SUPER + GRAVE",
+      "keys": "SUPER + `",
+      "desc": "Drop-down terminal (Claude)"
+    },
+    {
+      "id": "SUPER + Q",
+      "keys": "SUPER + Q",
+      "desc": "1Password Quick Access"
+    },
+    {
+      "id": "SUPER + P",
+      "keys": "SUPER + P",
+      "desc": "Pseudo window"
+    },
+    {
+      "id": "SUPER + PRINT",
+      "keys": "SUPER + PRINT",
+      "desc": "Color picker"
+    }
+  ]
+}

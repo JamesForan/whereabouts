@@ -1,0 +1,15 @@
+SUPER + 1                           → Switch to workspace 1	exec	omarchy-hyprland-workspace 1
+SUPER + S                           → Toggle scratchpad	exec	/home/u/.local/bin/special-toggle scratchpad
+SUPER + N                           → Notes (Amplenote drop-down)	exec	/home/u/.local/bin/quake-app notes '^chrome-www\.amplenote\.com__' --here -- chromium-webapp https://www.amplenote.com/notes
+SUPER + GRAVE                       → Drop-down terminal (Claude)	exec	/home/u/.local/bin/dropdown-terminal
+SUPER + Q                           → 1Password Quick Access	exec	/opt/1Password/1password --quick-access
+SUPER SHIFT + 1                     → Move window to workspace 1	lua	hl.dsp.window.move({ workspace = "1" })
+SUPER + P                           → Pseudo window	lua	hl.dsp.window.pseudo()
+SUPER + I                           → Move workspace to left monitor		
+SUPER + mouse:272                   → Move window	mouse	movewindow
+SUPER CTRL + S                      → Toggle scratchpad	exec	/home/u/.local/bin/special-toggle scratchpad
+SUPER + O                           → Run custom thing	lua	o.custom()
+SUPER + W                           → Close window	lua	hl.dsp.window.close()
+CTRL ALT + DELETE                   → Close all windows	exec	omarchy-hyprland-window-close-all
+SUPER + ESCAPE                      → Log out	exec	omarchy-system-logout
+SUPER + PRINT                       → Color picker	exec	pkill hyprpicker || hyprpicker -a

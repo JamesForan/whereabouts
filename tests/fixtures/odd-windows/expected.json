@@ -3,6 +3,7 @@
     {
       "key": "1",
       "shortcut": "",
+      "workspace": "1",
       "title": "Workspace 1",
       "monitor": "Laptop",
       "layout": "dwindle",
@@ -16,6 +17,7 @@
           "title": "",
           "address": "0x1",
           "state": "",
+          "class": " ",
           "onScreen": true
         },
         {
@@ -24,9 +26,19 @@
           "title": "",
           "address": "0x2",
           "state": "",
+          "class": " ",
           "onScreen": true
         }
       ]
     }
-  ]
+  ],
+  "targets": [
+    {
+      "key": "1",
+      "workspace": "1",
+      "title": "Workspace 1",
+      "monitor": "Laptop"
+    }
+  ],
+  "binds": []
 }

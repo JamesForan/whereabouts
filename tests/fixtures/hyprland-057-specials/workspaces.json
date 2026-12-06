@@ -1,0 +1,45 @@
+[
+  {
+    "name": "1",
+    "tiledLayout": "dwindle",
+    "hasfullscreen": false,
+    "address": "null",
+    "type": "normal"
+  },
+  {
+    "name": "4",
+    "tiledLayout": "dwindle",
+    "hasfullscreen": false,
+    "address": "null",
+    "type": "normal"
+  },
+  {
+    "name": "special:terminal",
+    "tiledLayout": "dwindle",
+    "hasfullscreen": false,
+    "address": "special:terminal",
+    "type": "special"
+  },
+  {
+    "name": "special:notes",
+    "monitor": "eDP-1",
+    "monitorID": 0,
+    "windows": 1,
+    "hasfullscreen": false,
+    "lastwindow": "0xnotes",
+    "lastwindowtitle": "Notes - Amplenote",
+    "address": "special:notes",
+    "type": "special"
+  },
+  {
+    "name": "special:terminal",
+    "monitor": "eDP-1",
+    "monitorID": 0,
+    "windows": 1,
+    "hasfullscreen": false,
+    "lastwindow": "0xdrop",
+    "lastwindowtitle": "foot",
+    "address": "special:terminal",
+    "type": "special"
+  }
+]

@@ -3,6 +3,7 @@
     {
       "key": "1",
       "shortcut": "SUPER + 1",
+      "workspace": "1",
       "title": "Workspace 1",
       "monitor": "Laptop",
       "layout": "dwindle",
@@ -16,6 +17,7 @@
           "title": "work · 3 windows",
           "address": "0x0001",
           "state": "",
+          "class": "foot ",
           "onScreen": false
         },
         {
@@ -24,6 +26,7 @@
           "title": "Inbox",
           "address": "0x0002",
           "state": "",
+          "class": "brave-browser ",
           "onScreen": true
         }
       ]
@@ -31,6 +34,7 @@
     {
       "key": "2",
       "shortcut": "",
+      "workspace": "2",
       "title": "Workspace 2",
       "monitor": "",
       "layout": "",
@@ -42,6 +46,7 @@
     {
       "key": "3",
       "shortcut": "",
+      "workspace": "3",
       "title": "Workspace 3",
       "monitor": "Laptop",
       "layout": "scrolling",
@@ -55,6 +60,7 @@
           "title": "window-list - whereabouts",
           "address": "0x0003",
           "state": "",
+          "class": "code ",
           "onScreen": true
         },
         {
@@ -63,6 +69,7 @@
           "title": "Docs",
           "address": "0x0004",
           "state": "",
+          "class": "chromium ",
           "onScreen": false
         }
       ]
@@ -70,6 +77,7 @@
     {
       "key": "",
       "shortcut": "SUPER + S",
+      "workspace": "special:scratchpad",
       "title": "Scratchpad",
       "monitor": "",
       "layout": "",
@@ -83,9 +91,37 @@
           "title": "",
           "address": "0x0005",
           "state": "",
+          "class": "spotify ",
           "onScreen": true
         }
       ]
     }
-  ]
+  ],
+  "targets": [
+    {
+      "key": "1",
+      "workspace": "1",
+      "title": "Workspace 1",
+      "monitor": "Laptop"
+    },
+    {
+      "key": "3",
+      "workspace": "3",
+      "title": "Workspace 3",
+      "monitor": "Laptop"
+    },
+    {
+      "key": "4",
+      "workspace": "4",
+      "title": "Workspace 4",
+      "monitor": ""
+    },
+    {
+      "key": "S",
+      "workspace": "special:scratchpad",
+      "title": "Scratchpad",
+      "monitor": ""
+    }
+  ],
+  "binds": []
 }

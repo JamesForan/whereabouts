@@ -3,6 +3,7 @@
     {
       "key": "1",
       "shortcut": "SUPER + 1",
+      "workspace": "1",
       "title": "Workspace 1",
       "monitor": "Laptop",
       "layout": "dwindle",
@@ -16,6 +17,7 @@
           "title": "general - Acme",
           "address": "0x0006",
           "state": "",
+          "class": "slack ",
           "onScreen": true
         }
       ]
@@ -23,6 +25,7 @@
     {
       "key": "2",
       "shortcut": "",
+      "workspace": "2",
       "title": "Workspace 2",
       "monitor": "Laptop",
       "layout": "",
@@ -34,6 +37,7 @@
     {
       "key": "3",
       "shortcut": "",
+      "workspace": "3",
       "title": "Workspace 3",
       "monitor": "",
       "layout": "",
@@ -45,6 +49,7 @@
     {
       "key": "4",
       "shortcut": "SUPER + 4",
+      "workspace": "4",
       "title": "Workspace 4",
       "monitor": "LG",
       "layout": "dwindle",
@@ -58,6 +63,7 @@
           "title": "Release notes",
           "address": "0x0007",
           "state": "",
+          "class": "firefox ",
           "onScreen": true
         }
       ]
@@ -65,6 +71,7 @@
     {
       "key": "",
       "shortcut": "SUPER + `",
+      "workspace": "special:terminal",
       "title": "Terminal",
       "monitor": "",
       "layout": "",
@@ -78,9 +85,37 @@
           "title": "claude",
           "address": "0x0008",
           "state": "",
+          "class": "foot ",
           "onScreen": true
         }
       ]
     }
-  ]
+  ],
+  "targets": [
+    {
+      "key": "1",
+      "workspace": "1",
+      "title": "Workspace 1",
+      "monitor": "Laptop"
+    },
+    {
+      "key": "2",
+      "workspace": "2",
+      "title": "Workspace 2",
+      "monitor": "Laptop"
+    },
+    {
+      "key": "4",
+      "workspace": "4",
+      "title": "Workspace 4",
+      "monitor": "LG"
+    },
+    {
+      "key": "S",
+      "workspace": "special:scratchpad",
+      "title": "Scratchpad",
+      "monitor": ""
+    }
+  ],
+  "binds": []
 }

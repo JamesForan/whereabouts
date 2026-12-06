@@ -1,0 +1,825 @@
+{
+  "groups": [
+    {
+      "key": "1",
+      "shortcut": "SUPER + 1",
+      "workspace": "1",
+      "title": "Workspace 1",
+      "monitor": "Laptop",
+      "layout": "dwindle",
+      "current": false,
+      "empty": false,
+      "order": 1,
+      "windows": [
+        {
+          "app": "Test-term",
+          "icon": "󰣆",
+          "title": "Laptop one",
+          "address": "0x5564b36da340",
+          "state": "",
+          "class": "test-term test-term",
+          "onScreen": true
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "shortcut": "SUPER + 2",
+      "workspace": "2",
+      "title": "Workspace 2",
+      "monitor": "Laptop",
+      "layout": "",
+      "current": false,
+      "empty": true,
+      "order": 2,
+      "windows": []
+    },
+    {
+      "key": "3",
+      "shortcut": "SUPER + 3",
+      "workspace": "3",
+      "title": "Workspace 3",
+      "monitor": "Laptop",
+      "layout": "dwindle",
+      "current": false,
+      "empty": false,
+      "order": 3,
+      "windows": [
+        {
+          "app": "Test-term",
+          "icon": "󰣆",
+          "title": "Laptop three",
+          "address": "0x5564b36ba980",
+          "state": "",
+          "class": "test-term test-term",
+          "onScreen": true
+        }
+      ]
+    },
+    {
+      "key": "1",
+      "shortcut": "SUPER + 1",
+      "workspace": "11",
+      "title": "Workspace 1",
+      "monitor": "Dell",
+      "layout": "dwindle",
+      "current": false,
+      "empty": false,
+      "order": 11,
+      "windows": [
+        {
+          "app": "Test-term",
+          "icon": "󰣆",
+          "title": "Second one",
+          "address": "0x5564b372dda0",
+          "state": "",
+          "class": "test-term test-term",
+          "onScreen": true
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "shortcut": "SUPER + 2",
+      "workspace": "12",
+      "title": "Workspace 2",
+      "monitor": "Dell",
+      "layout": "dwindle",
+      "current": false,
+      "empty": false,
+      "order": 12,
+      "windows": [
+        {
+          "app": "Test-term",
+          "icon": "󰣆",
+          "title": "Second two a",
+          "address": "0x5564b3a55cf0",
+          "state": "",
+          "class": "test-term test-term",
+          "onScreen": true
+        },
+        {
+          "app": "Test-term",
+          "icon": "󰣆",
+          "title": "Second two b",
+          "address": "0x5564b3a642f0",
+          "state": "",
+          "class": "test-term test-term",
+          "onScreen": true
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "shortcut": "SUPER + 3",
+      "workspace": "13",
+      "title": "Workspace 3",
+      "monitor": "Dell",
+      "layout": "",
+      "current": false,
+      "empty": true,
+      "order": 13,
+      "windows": []
+    },
+    {
+      "key": "4",
+      "shortcut": "SUPER + 4",
+      "workspace": "14",
+      "title": "Workspace 4",
+      "monitor": "Dell",
+      "layout": "dwindle",
+      "current": true,
+      "empty": false,
+      "order": 14,
+      "windows": [
+        {
+          "app": "Test-term",
+          "icon": "󰣆",
+          "title": "Second four",
+          "address": "0x5564b3a94b10",
+          "state": "",
+          "class": "test-term test-term",
+          "onScreen": true
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "key": "1",
+      "workspace": "11",
+      "title": "Workspace 1",
+      "monitor": "Dell"
+    },
+    {
+      "key": "2",
+      "workspace": "12",
+      "title": "Workspace 2",
+      "monitor": "Dell"
+    },
+    {
+      "key": "3",
+      "workspace": "13",
+      "title": "Workspace 3",
+      "monitor": "Dell"
+    },
+    {
+      "key": "4",
+      "workspace": "14",
+      "title": "Workspace 4",
+      "monitor": "Dell"
+    },
+    {
+      "key": "5",
+      "workspace": "15",
+      "title": "Workspace 5",
+      "monitor": "Dell"
+    },
+    {
+      "key": "6",
+      "workspace": "16",
+      "title": "Workspace 6",
+      "monitor": "Dell"
+    },
+    {
+      "key": "7",
+      "workspace": "17",
+      "title": "Workspace 7",
+      "monitor": "Dell"
+    },
+    {
+      "key": "8",
+      "workspace": "18",
+      "title": "Workspace 8",
+      "monitor": "Dell"
+    },
+    {
+      "key": "9",
+      "workspace": "19",
+      "title": "Workspace 9",
+      "monitor": "Dell"
+    },
+    {
+      "key": "",
+      "workspace": "1",
+      "title": "Workspace 1",
+      "monitor": "Laptop",
+      "label": "Laptop 1"
+    },
+    {
+      "key": "",
+      "workspace": "3",
+      "title": "Workspace 3",
+      "monitor": "Laptop",
+      "label": "Laptop 3"
+    },
+    {
+      "key": "S",
+      "workspace": "special:scratchpad",
+      "title": "Scratchpad",
+      "monitor": ""
+    }
+  ],
+  "binds": [
+    {
+      "id": "SUPER + K",
+      "keys": "SUPER + K",
+      "desc": "Keybindings"
+    },
+    {
+      "id": "SUPER + SPACE",
+      "keys": "SUPER + SPACE",
+      "desc": "Omarchy menu"
+    },
+    {
+      "id": "SUPER + ESCAPE",
+      "keys": "SUPER + ESCAPE",
+      "desc": "System menu"
+    },
+    {
+      "id": "SUPER CTRL + T",
+      "keys": "SUPER CTRL + T",
+      "desc": "Theme menu"
+    },
+    {
+      "id": "SUPER + F",
+      "keys": "SUPER + F",
+      "desc": "Full screen"
+    },
+    {
+      "id": "SUPER ALT + F",
+      "keys": "SUPER ALT + F",
+      "desc": "Full width"
+    },
+    {
+      "id": "SUPER CTRL + L",
+      "keys": "SUPER CTRL + L",
+      "desc": "Lock system"
+    },
+    {
+      "id": "SUPER + T",
+      "keys": "SUPER + T",
+      "desc": "Toggle window floating/tiling"
+    },
+    {
+      "id": "SUPER + J",
+      "keys": "SUPER + J",
+      "desc": "Toggle window split"
+    },
+    {
+      "id": "SUPER + O",
+      "keys": "SUPER + O",
+      "desc": "Pop window out (float & pin)"
+    },
+    {
+      "id": "SUPER CTRL + E",
+      "keys": "SUPER CTRL + E",
+      "desc": "Emojis"
+    },
+    {
+      "id": "SUPER + PRINT",
+      "keys": "SUPER + PRINT",
+      "desc": "Color picker"
+    },
+    {
+      "id": "PRINT",
+      "keys": "PRINT",
+      "desc": "Screenshot"
+    },
+    {
+      "id": "ALT + PRINT",
+      "keys": "ALT + PRINT",
+      "desc": "Screenrecording"
+    },
+    {
+      "id": "SUPER CTRL + TAB",
+      "keys": "SUPER CTRL + TAB",
+      "desc": "Former workspace"
+    },
+    {
+      "id": "SUPER SHIFT + TAB",
+      "keys": "SUPER SHIFT + TAB",
+      "desc": "Previous workspace"
+    },
+    {
+      "id": "SUPER + TAB",
+      "keys": "SUPER + TAB",
+      "desc": "Next workspace"
+    },
+    {
+      "id": "SUPER SHIFT + DOWN",
+      "keys": "SUPER SHIFT + DOWN",
+      "desc": "Swap window down"
+    },
+    {
+      "id": "SUPER SHIFT + LEFT",
+      "keys": "SUPER SHIFT + LEFT",
+      "desc": "Swap window to the left"
+    },
+    {
+      "id": "SUPER SHIFT + RIGHT",
+      "keys": "SUPER SHIFT + RIGHT",
+      "desc": "Swap window to the right"
+    },
+    {
+      "id": "SUPER SHIFT + UP",
+      "keys": "SUPER SHIFT + UP",
+      "desc": "Swap window up"
+    },
+    {
+      "id": "ALT + TAB",
+      "keys": "ALT + TAB",
+      "desc": "Focus on next window"
+    },
+    {
+      "id": "CTRL ALT + TAB",
+      "keys": "CTRL ALT + TAB",
+      "desc": "Focus on next monitor"
+    },
+    {
+      "id": "SHIFT ALT + TAB",
+      "keys": "SHIFT ALT + TAB",
+      "desc": "Focus on previous window"
+    },
+    {
+      "id": "SHIFT CTRL ALT + TAB",
+      "keys": "SHIFT CTRL ALT + TAB",
+      "desc": "Focus on previous monitor"
+    },
+    {
+      "id": "SUPER + DOWN",
+      "keys": "SUPER + DOWN",
+      "desc": "Focus on below window"
+    },
+    {
+      "id": "SUPER + LEFT",
+      "keys": "SUPER + LEFT",
+      "desc": "Focus on left window"
+    },
+    {
+      "id": "SUPER + RIGHT",
+      "keys": "SUPER + RIGHT",
+      "desc": "Focus on right window"
+    },
+    {
+      "id": "SUPER + UP",
+      "keys": "SUPER + UP",
+      "desc": "Focus on above window"
+    },
+    {
+      "id": "SUPER ALT + MINUS",
+      "keys": "SUPER ALT + -",
+      "desc": "Expand window left a little"
+    },
+    {
+      "id": "SUPER CTRL + MINUS",
+      "keys": "SUPER CTRL + -",
+      "desc": "Expand window left a lot"
+    },
+    {
+      "id": "SUPER + MINUS",
+      "keys": "SUPER + -",
+      "desc": "Expand window left"
+    },
+    {
+      "id": "SUPER SHIFT ALT + EQUAL",
+      "keys": "SUPER SHIFT ALT + =",
+      "desc": "Expand window down a little"
+    },
+    {
+      "id": "SUPER SHIFT CTRL + EQUAL",
+      "keys": "SUPER SHIFT CTRL + =",
+      "desc": "Expand window down a lot"
+    },
+    {
+      "id": "SUPER SHIFT + EQUAL",
+      "keys": "SUPER SHIFT + =",
+      "desc": "Expand window down"
+    },
+    {
+      "id": "SUPER ALT + EQUAL",
+      "keys": "SUPER ALT + =",
+      "desc": "Shrink window left a little"
+    },
+    {
+      "id": "SUPER CTRL + EQUAL",
+      "keys": "SUPER CTRL + =",
+      "desc": "Shrink window left a lot"
+    },
+    {
+      "id": "SUPER + EQUAL",
+      "keys": "SUPER + =",
+      "desc": "Shrink window left"
+    },
+    {
+      "id": "SUPER SHIFT ALT + MINUS",
+      "keys": "SUPER SHIFT ALT + -",
+      "desc": "Shrink window up a little"
+    },
+    {
+      "id": "SUPER SHIFT CTRL + MINUS",
+      "keys": "SUPER SHIFT CTRL + -",
+      "desc": "Shrink window up a lot"
+    },
+    {
+      "id": "SUPER SHIFT + MINUS",
+      "keys": "SUPER SHIFT + -",
+      "desc": "Shrink window up"
+    },
+    {
+      "id": "SUPER ALT + S",
+      "keys": "SUPER ALT + S",
+      "desc": "Move window to scratchpad"
+    },
+    {
+      "id": "SUPER SHIFT + ~",
+      "keys": "SUPER SHIFT + ~",
+      "desc": "Move window to Quake console"
+    },
+    {
+      "id": "SUPER + S",
+      "keys": "SUPER + S",
+      "desc": "Toggle scratchpad"
+    },
+    {
+      "id": "SUPER + ~",
+      "keys": "SUPER + ~",
+      "desc": "Toggle Quake console"
+    },
+    {
+      "id": "SUPER ALT + COMMA",
+      "keys": "SUPER ALT + ,",
+      "desc": "Dismiss last notification"
+    },
+    {
+      "id": "SUPER CTRL ALT + COMMA",
+      "keys": "SUPER CTRL ALT + ,",
+      "desc": "Toggle silencing notifications"
+    },
+    {
+      "id": "SUPER CTRL + COMMA",
+      "keys": "SUPER CTRL + ,",
+      "desc": "Control notifications with the keyboard"
+    },
+    {
+      "id": "SUPER SHIFT ALT + COMMA",
+      "keys": "SUPER SHIFT ALT + ,",
+      "desc": "Open notification history"
+    },
+    {
+      "id": "SUPER SHIFT + COMMA",
+      "keys": "SUPER SHIFT + ,",
+      "desc": "Dismiss all notifications"
+    },
+    {
+      "id": "SUPER CTRL + I",
+      "keys": "SUPER CTRL + I",
+      "desc": "Toggle locking on idle"
+    },
+    {
+      "id": "SUPER ALT + BRACKETLEFT",
+      "keys": "SUPER ALT + BRACKETLEFT",
+      "desc": "Make webcam overlay smaller"
+    },
+    {
+      "id": "SUPER ALT + BRACKETRIGHT",
+      "keys": "SUPER ALT + BRACKETRIGHT",
+      "desc": "Make webcam overlay larger"
+    },
+    {
+      "id": "SUPER ALT + Home",
+      "keys": "SUPER ALT + Home",
+      "desc": "Save window width"
+    },
+    {
+      "id": "SUPER ALT + L",
+      "keys": "SUPER ALT + L",
+      "desc": "Cycle workspace layout back"
+    },
+    {
+      "id": "SUPER ALT + SLASH",
+      "keys": "SUPER ALT + /",
+      "desc": "Monitor scaling down"
+    },
+    {
+      "id": "SUPER ALT + SPACE",
+      "keys": "SUPER ALT + SPACE",
+      "desc": "Apps"
+    },
+    {
+      "id": "SUPER + BACKSPACE",
+      "keys": "SUPER + BACKSPACE",
+      "desc": "Toggle transparency on a window"
+    },
+    {
+      "id": "SUPER CTRL + 1",
+      "keys": "SUPER CTRL + 1",
+      "desc": "Bar panel 1"
+    },
+    {
+      "id": "SUPER CTRL + 2",
+      "keys": "SUPER CTRL + 2",
+      "desc": "Bar panel 2"
+    },
+    {
+      "id": "SUPER CTRL + 3",
+      "keys": "SUPER CTRL + 3",
+      "desc": "Bar panel 3"
+    },
+    {
+      "id": "SUPER CTRL + 4",
+      "keys": "SUPER CTRL + 4",
+      "desc": "Bar panel 4"
+    },
+    {
+      "id": "SUPER CTRL + 5",
+      "keys": "SUPER CTRL + 5",
+      "desc": "Bar panel 5"
+    },
+    {
+      "id": "SUPER CTRL + 6",
+      "keys": "SUPER CTRL + 6",
+      "desc": "Bar panel 6"
+    },
+    {
+      "id": "SUPER CTRL + 7",
+      "keys": "SUPER CTRL + 7",
+      "desc": "Bar panel 7"
+    },
+    {
+      "id": "SUPER CTRL + 8",
+      "keys": "SUPER CTRL + 8",
+      "desc": "Bar panel 8"
+    },
+    {
+      "id": "SUPER CTRL + 9",
+      "keys": "SUPER CTRL + 9",
+      "desc": "Bar panel 9"
+    },
+    {
+      "id": "SUPER CTRL + A",
+      "keys": "SUPER CTRL + A",
+      "desc": "Audio"
+    },
+    {
+      "id": "SUPER CTRL ALT + B",
+      "keys": "SUPER CTRL ALT + B",
+      "desc": "Show battery remaining"
+    },
+    {
+      "id": "SUPER CTRL ALT + D",
+      "keys": "SUPER CTRL ALT + D",
+      "desc": "Calendar"
+    },
+    {
+      "id": "SUPER CTRL ALT + Delete",
+      "keys": "SUPER CTRL ALT + Delete",
+      "desc": "Toggle laptop display mirroring"
+    },
+    {
+      "id": "SUPER CTRL ALT + E",
+      "keys": "SUPER CTRL ALT + E",
+      "desc": "World clock"
+    },
+    {
+      "id": "SUPER CTRL ALT + F",
+      "keys": "SUPER CTRL ALT + F",
+      "desc": "Toggle full screen desktop"
+    },
+    {
+      "id": "SUPER CTRL ALT + R",
+      "keys": "SUPER CTRL ALT + R",
+      "desc": "Show reminders"
+    },
+    {
+      "id": "SUPER CTRL ALT + T",
+      "keys": "SUPER CTRL ALT + T",
+      "desc": "Show time"
+    },
+    {
+      "id": "SUPER CTRL ALT + W",
+      "keys": "SUPER CTRL ALT + W",
+      "desc": "Toggle weather"
+    },
+    {
+      "id": "SUPER CTRL + BACKSPACE",
+      "keys": "SUPER CTRL + BACKSPACE",
+      "desc": "Toggle single-window square aspect"
+    },
+    {
+      "id": "SUPER CTRL + B",
+      "keys": "SUPER CTRL + B",
+      "desc": "Bluetooth"
+    },
+    {
+      "id": "SUPER CTRL + C",
+      "keys": "SUPER CTRL + C",
+      "desc": "Capture menu"
+    },
+    {
+      "id": "SUPER CTRL + D",
+      "keys": "SUPER CTRL + D",
+      "desc": "Display"
+    },
+    {
+      "id": "SUPER CTRL + Delete",
+      "keys": "SUPER CTRL + Delete",
+      "desc": "Toggle laptop display"
+    },
+    {
+      "id": "SUPER CTRL + F",
+      "keys": "SUPER CTRL + F",
+      "desc": "Tiled full screen"
+    },
+    {
+      "id": "SUPER CTRL + H",
+      "keys": "SUPER CTRL + H",
+      "desc": "Hardware menu"
+    },
+    {
+      "id": "SUPER CTRL + N",
+      "keys": "SUPER CTRL + N",
+      "desc": "Network"
+    },
+    {
+      "id": "SUPER CTRL + O",
+      "keys": "SUPER CTRL + O",
+      "desc": "Toggle menu"
+    },
+    {
+      "id": "SUPER CTRL + PERIOD",
+      "keys": "SUPER CTRL + .",
+      "desc": "Transcode"
+    },
+    {
+      "id": "SUPER CTRL + P",
+      "keys": "SUPER CTRL + P",
+      "desc": "Power"
+    },
+    {
+      "id": "SUPER CTRL + PRINT",
+      "keys": "SUPER CTRL + PRINT",
+      "desc": "Extract text (OCR) from screenshot"
+    },
+    {
+      "id": "SUPER CTRL + R",
+      "keys": "SUPER CTRL + R",
+      "desc": "Set reminder"
+    },
+    {
+      "id": "SUPER CTRL + SPACE",
+      "keys": "SUPER CTRL + SPACE",
+      "desc": "Background switcher"
+    },
+    {
+      "id": "SUPER CTRL + S",
+      "keys": "SUPER CTRL + S",
+      "desc": "Share"
+    },
+    {
+      "id": "SUPER + Home",
+      "keys": "SUPER + Home",
+      "desc": "Restore window width"
+    },
+    {
+      "id": "SUPER + L",
+      "keys": "SUPER + L",
+      "desc": "Cycle workspace layout"
+    },
+    {
+      "id": "SUPER + M",
+      "keys": "SUPER + M",
+      "desc": "Minimize window to the dock"
+    },
+    {
+      "id": "SUPER + P",
+      "keys": "SUPER + P",
+      "desc": "Pseudo window"
+    },
+    {
+      "id": "SUPER SHIFT + BACKSPACE",
+      "keys": "SUPER SHIFT + BACKSPACE",
+      "desc": "Toggle window gaps"
+    },
+    {
+      "id": "SUPER SHIFT CTRL + A",
+      "keys": "SUPER SHIFT CTRL + A",
+      "desc": "Agent"
+    },
+    {
+      "id": "SUPER SHIFT CTRL + R",
+      "keys": "SUPER SHIFT CTRL + R",
+      "desc": "Clear reminders"
+    },
+    {
+      "id": "SUPER SHIFT + SPACE",
+      "keys": "SUPER SHIFT + SPACE",
+      "desc": "Toggle top bar"
+    },
+    {
+      "id": "SUPER SHIFT + T",
+      "keys": "SUPER SHIFT + T",
+      "desc": "Activity",
+      "opens": true,
+      "hints": [
+        "btop",
+        "activity"
+      ]
+    },
+    {
+      "id": "SUPER + SLASH",
+      "keys": "SUPER + /",
+      "desc": "Monitor scaling up"
+    },
+    {
+      "id": "SUPER ALT + 1",
+      "keys": "SUPER ALT + 1",
+      "desc": "Switch to group window 1"
+    },
+    {
+      "id": "SUPER ALT + 2",
+      "keys": "SUPER ALT + 2",
+      "desc": "Switch to group window 2"
+    },
+    {
+      "id": "SUPER ALT + 3",
+      "keys": "SUPER ALT + 3",
+      "desc": "Switch to group window 3"
+    },
+    {
+      "id": "SUPER ALT + 4",
+      "keys": "SUPER ALT + 4",
+      "desc": "Switch to group window 4"
+    },
+    {
+      "id": "SUPER ALT + 5",
+      "keys": "SUPER ALT + 5",
+      "desc": "Switch to group window 5"
+    },
+    {
+      "id": "SUPER ALT + DOWN",
+      "keys": "SUPER ALT + DOWN",
+      "desc": "Move window to group on bottom"
+    },
+    {
+      "id": "SUPER ALT + G",
+      "keys": "SUPER ALT + G",
+      "desc": "Move active window out of group"
+    },
+    {
+      "id": "SUPER ALT + LEFT",
+      "keys": "SUPER ALT + LEFT",
+      "desc": "Move window to group on left"
+    },
+    {
+      "id": "SUPER ALT + RIGHT",
+      "keys": "SUPER ALT + RIGHT",
+      "desc": "Move window to group on right"
+    },
+    {
+      "id": "SUPER ALT + TAB",
+      "keys": "SUPER ALT + TAB",
+      "desc": "Next window in group"
+    },
+    {
+      "id": "SUPER ALT + UP",
+      "keys": "SUPER ALT + UP",
+      "desc": "Move window to group on top"
+    },
+    {
+      "id": "SUPER CTRL + LEFT",
+      "keys": "SUPER CTRL + LEFT",
+      "desc": "Move grouped window focus left"
+    },
+    {
+      "id": "SUPER CTRL + RIGHT",
+      "keys": "SUPER CTRL + RIGHT",
+      "desc": "Move grouped window focus right"
+    },
+    {
+      "id": "SUPER + G",
+      "keys": "SUPER + G",
+      "desc": "Toggle window grouping"
+    },
+    {
+      "id": "SUPER SHIFT ALT + TAB",
+      "keys": "SUPER SHIFT ALT + TAB",
+      "desc": "Previous window in group"
+    },
+    {
+      "id": "ALT + TAB",
+      "keys": "ALT + TAB",
+      "desc": "Reveal active window on top"
+    },
+    {
+      "id": "SUPER ALT + K",
+      "keys": "SUPER ALT + K",
+      "desc": "Tmux keybindings"
+    },
+    {
+      "id": "SUPER CTRL + K",
+      "keys": "SUPER CTRL + K",
+      "desc": "Herdr keybindings"
+    }
+  ]
+}

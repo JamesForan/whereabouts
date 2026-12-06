@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "jamesforan.whereabouts",
   "name": "Whereabouts",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": "James Foran",
-  "description": "Every open window grouped by workspace, as a live text list in the Omarchy menu style",
+  "description": "Every open window grouped by workspace, as a live text list in the Omarchy menu style; type to find a window or open an app",
   "kinds": [
-    "overlay"
+    "menu"
   ],
   "keepLoaded": true,
   "entryPoints": {
-    "overlay": "Overlay.qml"
+    "menu": "Overlay.qml"
   }
 }

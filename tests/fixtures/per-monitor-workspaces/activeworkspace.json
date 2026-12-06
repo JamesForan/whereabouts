@@ -1,0 +1,12 @@
+{
+  "id": 14,
+  "name": "14",
+  "monitor": "DP-1",
+  "monitorID": 1,
+  "windows": 1,
+  "hasfullscreen": false,
+  "lastwindow": "0x5564b3a94b10",
+  "lastwindowtitle": "Second four",
+  "ispersistent": false,
+  "tiledLayout": "dwindle"
+}

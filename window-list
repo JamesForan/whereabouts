@@ -9,8 +9,18 @@
 # Terminals running tmux show the session and its window count. Browsers only
 # expose the active tab's title to the compositor, so tab counts aren't shown.
 #
-#   window-list             print the JSON
-#   window-list focus ADDR  focus that window
+#   window-list                      print the JSON
+#   window-list focus ADDR           focus that window
+#   window-list run KEYS             do what the bind on KEYS does
+#   window-list move ADDR WS [follow]
+#                                    send that window to workspace WS
+#                                    ("2", "special:scratchpad"); with
+#                                    follow, go with it
+#   window-list catch WS follow|stay HINT...
+#                                    send the next new window whose class
+#                                    contains a HINT (or whose title contains
+#                                    the first, the app's name) to WS: an app
+#                                    being launched; gives up after 10s
 #
 # Requires: hyprctl, jq. Optional: tmux, omarchy (for shortcut hints).
 
@@ -32,6 +42,111 @@ if [[ ${1:-} == focus ]]; then
     [[ $(hyprctl activewindow -j | jq -r '.address') == "$addr" ]] && exit 0
   done
   exit 1
+fi
+
+# The overlay closes as these run; wait for its layer to go so focus has
+# returned to where it was.
+wait_for_overlay() {
+  for _ in {1..20}; do
+    hyprctl layers -j | grep -q '"whereabouts"' || break
+    sleep 0.05
+  done
+}
+
+# Workspace names are digits or special:<name>; anything else is refused, so
+# nothing odd reaches the Lua below.
+valid_workspace() {
+  [[ $1 =~ ^([0-9]+|special:[A-Za-z0-9_-]+)$ ]]
+}
+
+move_window() { # ADDR WS follow|stay
+  local follow=false
+  [[ $3 == follow ]] && follow=true
+  hyprctl dispatch "hl.dsp.window.move({ workspace = \"$2\", follow = $follow, window = \"address:$1\" })" >/dev/null
+}
+
+if [[ ${1:-} == move ]]; then
+  addr=${2:?address} ws=${3:?workspace}
+  [[ $addr =~ ^0x[0-9a-f]+$ ]] && valid_workspace "$ws" || exit 1
+  wait_for_overlay
+  move_window "$addr" "$ws" "${4:-stay}"
+  exit
+fi
+
+if [[ ${1:-} == catch ]]; then
+  # Launched apps can hand off to a process that is already running (a
+  # Chromium web app), so a launch rule would miss their window: watch for
+  # the first window that wasn't there before and move it.
+  # Only a window that looks like the app's moves, so one you open yourself
+  # while an already-running app comes to the front (no new window) stays.
+  ws=${2:?workspace} how=${3:-stay}
+  valid_workspace "$ws" || exit 1
+  shift 3 || exit 1
+  (($#)) || exit 1
+  hints=$(printf '%s\n' "$@" | jq -R -s 'split("\n") | map(ascii_downcase | select(length >= 3))')
+  before=$(hyprctl clients -j | jq -c 'map(.address)')
+  for _ in {1..100}; do
+    sleep 0.1
+    new=$(hyprctl clients -j | jq -r --argjson old "$before" --argjson hints "$hints" '
+      [.[] | select(.mapped and (.address as $a | $old | index($a) | not))
+           | ((.class // "") + " " + (.initialClass // "") | ascii_downcase) as $cls
+           | ((.title // "") | ascii_downcase) as $title
+           | select(any($hints[]; . as $h | $cls | contains($h)) or ($title | contains($hints[0])))]
+      | first | .address // empty')
+    if [[ -n $new ]]; then
+      move_window "$new" "$ws" "$how"
+      exit
+    fi
+  done
+  exit 1
+fi
+
+# Newest Omarchy keybinding cache: one record per bind, "KEYS → Description",
+# then the dispatcher and its argument, tab-separated. Printing the list
+# rebuilds it when the binds have changed, but a rebuild takes ~0.5s and the
+# cache key also changes whenever a keyboard device comes or goes (Bluetooth
+# mice and keyboards reconnecting), so never wait for it: use the newest file
+# now and refresh in the background for the next open. Only when there is no
+# cache at all is the refresh waited for.
+keybinding_cache() {
+  command -v omarchy >/dev/null || return 0
+  local dir="${XDG_CACHE_HOME:-$HOME/.cache}/omarchy" newest
+  newest=$(ls -t "$dir"/keybindings-*.records 2>/dev/null | head -1 || true)
+  if [[ -z $newest ]]; then
+    omarchy menu keybindings --print >/dev/null 2>&1 || true
+    newest=$(ls -t "$dir"/keybindings-*.records 2>/dev/null | head -1 || true)
+  else
+    # At most every 30s: the overlay refreshes on every focus change.
+    local stamp="${XDG_RUNTIME_DIR:-/tmp}/whereabouts-keybindings.stamp"
+    if [[ ! -e $stamp || -n $(find "$stamp" -mmin +0.5 2>/dev/null) ]]; then
+      touch "$stamp" 2>/dev/null || true
+      setsid -f omarchy menu keybindings --print >/dev/null 2>&1 </dev/null || true
+    fi
+  fi
+  printf '%s\n' "$newest"
+}
+
+if [[ ${1:-} == run ]]; then
+  # window-list run KEYS: do what the bind on KEYS (as the cache spells them,
+  # "SUPER + E") does, once the overlay has let go of the keyboard so the bind
+  # acts on the window and monitor it would have from the keyboard.
+  keys=${2:?keys}
+  cache=$(keybinding_cache)
+  [[ -n $cache ]] || exit 1
+  record=$(awk -F'\t' -v k="$keys" '{ split($1, a, " → "); sub(/[ \t]+$/, "", a[1]) } a[1] == k { print; exit }' "$cache")
+  [[ -n $record ]] || exit 1
+  IFS=$'\t' read -r _ dispatcher arg <<<"$record"
+  wait_for_overlay
+  case $dispatcher in
+    exec)
+      # Through Hyprland, as the bind would, so the app gets Hyprland's
+      # environment. A Lua long string needs no escaping.
+      [[ $arg == *']==]'* ]] && exit 1
+      hyprctl dispatch "hl.dsp.exec_cmd([==[$arg]==])" >/dev/null ;;
+    lua) [[ $arg == hl.dsp.* ]] && hyprctl dispatch "$arg" >/dev/null ;;
+    *) exit 1 ;;
+  esac
+  exit
 fi
 
 # Nerd Font glyphs, by codepoint so they survive editors that strip private-use
@@ -65,32 +180,113 @@ fi
 # finds special-workspace toggles whatever they're called, including keys that
 # run a toggle script (`special-toggle <name>`, `quake-app <name>`); without
 # it, fall back to "Toggle <name>" descriptions.
-shortcuts='{}'
+#   map:   workspace key ("1", "special:notes") -> keys
+#   binds: binds the overlay can run, for searching by description
+shortcuts='{"map":{},"binds":[]}'
 if command -v omarchy >/dev/null; then
-  cache=$(ls -t "${XDG_CACHE_HOME:-$HOME/.cache}"/omarchy/keybindings-*.records 2>/dev/null | head -1 || true)
+  cache=$(keybinding_cache)
   shortcuts=$(
-    { if [[ -n $cache ]]; then cat "$cache"; else omarchy menu keybindings --print 2>/dev/null; fi; } |
+    { [[ -n $cache ]] && cat "$cache" 2>/dev/null || omarchy menu keybindings --print 2>/dev/null; } |
       jq -R -s '
         def pretty: gsub("GRAVE"; "`") | gsub("MINUS"; "-") | gsub("EQUAL"; "=") | gsub("COMMA"; ",")
-                    | gsub("PERIOD"; ".") | gsub("SLASH"; "/") | gsub("  +"; " ");
+                    | gsub("PERIOD"; ".") | gsub("SLASH"; "/")
+                    | gsub("XF86AudioRaiseVolume"; "Volume Up") | gsub("XF86AudioLowerVolume"; "Volume Down")
+                    | gsub("XF86MonBrightnessUp"; "Brightness Up") | gsub("XF86MonBrightnessDown"; "Brightness Down")
+                    | gsub("XF86Audio"; "") | gsub("XF86"; "") | gsub("  +"; " ");
         [ split("\n")[] | select(test(" → "))
-          | (split(" → ") | {keys: (.[0] | sub("\\s+$"; "") | pretty), rest: .[1]})
+          | (split(" → ") | (.[0] | sub("\\s+$"; "")) as $raw | {id: $raw, keys: ($raw | pretty), rest: .[1]})
           | (.rest | split("\t")) as $f
-          | (if ($f[0] | test("^Switch to workspace [0-9]+$")) then ($f[0] | sub("^Switch to workspace "; ""))
-             elif ($f[2] // "" | test("toggle_special\\(\"[^\"]+\"\\)")) then
-               "special:" + ($f[2] | capture("toggle_special\\(\"(?<n>[^\"]+)\"\\)").n)
-             elif ($f[1] // "" | . == "exec") and ($f[2] // "" | test("(^|[/ ])(special-toggle|quake-app) +[A-Za-z0-9_-]+")) then
-               "special:" + ($f[2] | capture("(^|[/ ])(special-toggle|quake-app) +(?<n>[A-Za-z0-9_-]+)").n)
-             elif ($f[0] | test("^Toggle [A-Za-z0-9_-]+$")) then "special:" + ($f[0] | sub("^Toggle "; "") | ascii_downcase)
-             else empty end) as $target
-          | {key: $target, value: .keys} ]
-        | reverse | from_entries'
-  ) || shortcuts='{}'
+          | . + {desc: $f[0], dispatcher: ($f[1] // ""), arg: ($f[2] // "")} | del(.rest) ]
+        | . as $all
+        | {perMonitor: any($all[]; .arg | test("^o\\.workspaces\\.(focus|move_window)\\(")),
+          map: ([ $all[]
+            | (if (.desc | test("^Switch to workspace [0-9]+$")) then (.desc | sub("^Switch to workspace "; ""))
+               elif (.arg | test("toggle_special\\(\"[^\"]+\"\\)")) then
+                 "special:" + (.arg | capture("toggle_special\\(\"(?<n>[^\"]+)\"\\)").n)
+               elif .dispatcher == "exec" and (.arg | test("(^|[/ ])(special-toggle|quake-app) +[A-Za-z0-9_-]+")) then
+                 "special:" + (.arg | capture("(^|[/ ])(special-toggle|quake-app) +(?<n>[A-Za-z0-9_-]+)").n)
+               elif (.desc | test("^Toggle [A-Za-z0-9_-]+$")) then "special:" + (.desc | sub("^Toggle "; "") | ascii_downcase)
+               else empty end) as $target
+            | {key: $target, value: .keys} ] | reverse | from_entries),
+          # Runnable from the overlay: commands, and Hyprland dispatches.
+          # Workspace switching is already the headers; mouse binds need the
+          # mouse; one row per description.
+          binds: ([ $all[]
+            | select((.dispatcher == "exec" and .arg != "") or (.dispatcher == "lua" and (.arg | startswith("hl.dsp."))))
+            | select(.desc | test("^(Switch to|Move (window|workspace) to( silently)?) workspace [0-9]+$"; "i") | not)
+            | select(.keys | test("mouse"; "i") | not)
+            # Media and hardware keys are pressed, not searched for: binds on a
+            # bare one (no modifier), and the step actions (volume, brightness,
+            # tracks) on any of them.
+            | select(.id | test("^XF86") | not)
+            | select((.id | test("XF86")) and (.desc | test("volume|brightness|mute|track|play|pause"; "i")) | not)
+            # Nothing that ends things: Enter takes the first match while you
+            # type, so "close" must not close the window you came from, or
+            # every window (Omarchy binds "Close all windows" by default).
+            | select(.desc | test("\\b(close|kill|quit|exit|log ?out|shut ?down|reboot|restart|power off|suspend|hibernate|terminate)\\b"; "i") | not)
+            | select(.arg | test("\\b(window\\.close|kill|exit)\\b|close-all|killactive|poweroff|reboot|shutdown|systemctl (suspend|hibernate)"; "i") | not) ]
+            | reduce .[] as $b ({seen: {}, out: []};
+                if .seen[$b.desc] then . else .seen[$b.desc] = true | .out += [{id: $b.id, keys: $b.keys, desc: $b.desc}
+                  # A bind that launches an app (omarchy-launch-*, uwsm-app),
+                  # not a drop-down: Shift+Enter can send its new window
+                  # somewhere, found by these hints as for an app.
+                  + (if $b.dispatcher == "exec"
+                        and ($b.arg | test("(^|[/ ])(omarchy-launch-[A-Za-z0-9-]+|uwsm-app)( |$)"))
+                        and ($b.arg | test("(^|[/ ])(special-toggle|quake-app|dropdown-terminal)( |$)") | not)
+                     then {opens: true,
+                           # First hint is also matched against the window
+                           # title: the TUI program, else the description.
+                           hints: ([$b.arg | capture("launch-(?:or-focus-)?tui +\\x27(?:omarchy-launch-)?(?<p>[^\\x27 ]+)")?.p | ascii_downcase]
+                                   + [$b.desc | ascii_downcase]
+                                   + [$b.arg | scan("https?://(?:www\\.)?([^/\\x27\" ]+)")[0] | ascii_downcase]
+                                   + [$b.arg | capture("omarchy-launch-(?:or-focus-)?(?<n>[a-z0-9]+)")?.n
+                                      | select(. != "webapp" and . != "tui" and . != "or" and . != "terminal")]
+                                   | reduce .[] as $h ([]; if index([$h]) then . else . + [$h] end))}
+                     else {} end)] end)
+            | .out)}'
+  ) || shortcuts='{"map":{},"binds":[]}'
+fi
+
+# Omarchy 4.5 per-monitor workspaces: each monitor owns a block of ten
+# (laptop 1-10, the next 11-20, ...). Omarchy records which connector has which
+# block, one "block<TAB>connector<TAB>identity" line per monitor ever seen.
+blocks='{}'
+blocks_file="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/monitor-workspaces"
+if [[ -r $blocks_file ]]; then
+  blocks=$(jq -R -s 'split("\n") | map(split("\t") | select(length >= 2 and .[1] != "" and (.[0] | test("^[0-9]+$")))
+                     | {key: .[1], value: (.[0] | tonumber)}) | from_entries' "$blocks_file" 2>/dev/null) || blocks='{}'
 fi
 
 # Window titles, tmux session names and shortcuts reach jq through file
 # descriptors, never command-line arguments, which other local users can read
 # from /proc while the overlay refreshes. (printf is a bash builtin.)
+# Web apps: host -> {name, icon} from desktop entries that launch a URL as an
+# --app window (GitHub.desktop runs chromium --app=https://github.com), so a
+# web app window is called "GitHub" and drawn with its launcher icon. An entry
+# whose Exec is a handler script (Outlook) is matched by the URL in the script.
+webapps=$(shopt -s nullglob
+  awk -F= 'FNR == 1 { if (n != "") print x "\t" n "\t" i; x = n = i = "" }
+           /^\[/ { s = ($0 == "[Desktop Entry]") }
+           s && $1 == "Exec" && x == "" { x = substr($0, 6) }
+           s && $1 == "Name" && n == "" { n = substr($0, 6) }
+           s && $1 == "Icon" && i == "" { i = substr($0, 6) }
+           END { if (n != "") print x "\t" n "\t" i }' \
+    "${XDG_DATA_HOME:-$HOME/.local/share}"/applications/*.desktop /usr/share/applications/*.desktop |
+  while IFS=$'\t' read -r exec_line name icon; do
+    if [[ $exec_line =~ https?://[^\"\'\ %]+ ]]; then
+      url=${BASH_REMATCH[0]}
+    else
+      cmd=${exec_line%% *}
+      [[ $cmd == "$HOME"/* && -f $cmd ]] || continue
+      url=$(grep -m1 -o -E 'https?://[^"'"'"' $/?]+' "$cmd") || continue
+      grep -q -E 'webapp|--app' "$cmd" || continue
+    fi
+    printf '%s\t%s\t%s\n' "$url" "$name" "$icon"
+  done | jq -R -s 'split("\n") | map(select(. != "") | split("\t")
+  | {key: (.[0] | sub("^https?://(www\\.)?"; "") | sub("/+$"; "") | gsub("/"; "_")),
+     value: {name: .[1], icon: (.[2] // "")}})
+  | reverse | from_entries')
+
 jq -n \
   --slurpfile clients <(hyprctl clients -j) \
   --slurpfile workspaces <(hyprctl workspaces -j) \
@@ -98,12 +294,21 @@ jq -n \
   --slurpfile rules <(hyprctl workspacerules -j 2>/dev/null || echo '[]') \
   --slurpfile tmux <(printf '%s' "$tmux_by_pid") \
   --slurpfile shortcuts <(printf '%s' "$shortcuts") \
+  --slurpfile blocks <(printf '%s' "$blocks") \
+  --argjson webapps "${webapps:-{\}}" \
   --argjson activews "$(hyprctl activeworkspace -j | jq '.id')" \
   --arg g_web "$g_web" --arg g_firefox "$g_firefox" --arg g_chrome "$g_chrome" \
   --arg g_code "$g_code" --arg g_term "$g_term" --arg g_files "$g_files" \
   --arg g_spotify "$g_spotify" --arg g_slack "$g_slack" --arg g_app "$g_app" '
-  ($clients[0]) as $clients | ($workspaces[0]) as $workspaces | ($monitors[0]) as $monitors
-  | ($tmux[0]) as $tmux | ($shortcuts[0]) as $shortcuts | ($rules[0]) as $rules
+  # Hyprland 0.57 stopped giving special workspaces a numeric id (they have a
+  # name and "type": "special" only). The rest of this reads a negative id as
+  # "special", so give each one, in name order.
+  ([$clients[0][] | .workspace | select(.id == null) | .name] | unique) as $noid
+  | ($clients[0] | map(if .workspace.id == null then .workspace.name as $n
+                         | .workspace.id = (-100 - ($noid | index($n))) else . end)) as $clients
+  | ($workspaces[0]) as $workspaces | ($monitors[0]) as $monitors
+  | ($tmux[0]) as $tmux | ($shortcuts[0].binds) as $binds | ($shortcuts[0].perMonitor // false) as $pm
+  | ($shortcuts[0].map) as $shortcuts | ($rules[0]) as $rules | ($blocks[0]) as $blocks
   # Monitor labels: built-in panel = "Laptop", externals by brand (plus model if
   # two share a brand). EDID makes come from the PNP registry, so they are
   # company names ("Goldstar Company Ltd", "Dell Inc.") and a few do not
@@ -138,18 +343,33 @@ jq -n \
       (if (.transform % 2) == 1 then [.height, .width] else [.width, .height] end) as [$w, $h]
       | {x, y, w: ($w / .scale), h: ($h / .scale)})}) | from_entries) as $geo
   | ($workspaces | map({key: .name, value: .}) | from_entries) as $wsinfo
+  # Per-monitor workspaces: a number is a slot (1-10) in the block of its
+  # monitor, and SUPER + slot reaches it from that monitor. A monitor missing
+  # from the Omarchy record of blocks takes the block of what it shows.
+  | def slot: ((. - 1) % 10) + 1;
+    def block: ((. - 1) / 10 | floor);
+    def pmws: $pm and .id > 0 and .name == (.id | tostring);
+  ($monitors | map(select(.disabled | not)
+     | {key: (($blocks[.name] // ((.activeWorkspace.id // 1) | if . > 0 then block else 0 end)) | tostring),
+        value: (.id | tostring)}) | from_entries) as $blockmon
   | def strip($re): sub($re; "");
     def titlecase: sub("^(?<f>.)"; "\(.f | ascii_upcase)");
     def describe:
       (.class // "") as $c | (.title // "") as $t
       | if ($c | test("^(brave|Brave)")) then {app: "Brave", icon: $g_web, title: ($t | strip(" - Brave( Origin| Beta| Nightly)?$"))}
-        elif ($c | test("^(chrome|brave)-.*-Default$")) then {app: ($t | strip(" - (Chromium|Google Chrome|Brave)$")), icon: $g_web, title: ""}
+        elif ($c | test("^(chrome|brave)-.*-Default$")) then (($c | capture("^[a-z]+-(?:www\\.)?(?<h>.+)-Default$") | .h | sub("_+$"; "") | sub("__"; "_")) // "") as $key
+          | ($key | split("_") | first) as $host
+          | ($t | strip(" - (Chromium|Google Chrome|Brave)$")) as $page
+          | ($webapps[$key] // $webapps[$host]) as $entry
+          | ($entry.name // (if $host | test("\\.") then $host else null end)) as $name
+          | if $name then {app: $name, icon: $g_web, title: $page, appIcon: ($entry.icon // "")}
+            else {app: $page, icon: $g_web, title: ""} end
         elif ($c | test("^(chromium|Chromium)")) then {app: "Chromium", icon: $g_chrome, title: ($t | strip(" - Chromium$"))}
         elif ($c | test("^google-chrome")) then {app: "Chrome", icon: $g_chrome, title: ($t | strip(" - Google Chrome$"))}
         elif ($c | test("^(vivaldi|Vivaldi)")) then {app: "Vivaldi", icon: $g_web, title: ($t | strip(" - Vivaldi$"))}
         elif ($c | test("^microsoft-edge")) then {app: "Edge", icon: $g_web, title: ($t | strip(" - Microsoft.*Edge$"))}
         elif ($c | test("^(firefox|librewolf|zen)"; "i")) then {app: ($c | sub("-.*$"; "") | titlecase), icon: $g_firefox, title: ($t | strip(" [-—] (Mozilla Firefox|LibreWolf|Zen Browser)$"))}
-        elif ($c | test("^(code|Code|code-oss|VSCodium|codium)$")) then {app: "VS Code", icon: $g_code, title: ($t | strip("( - )?(Visual Studio Code|VSCodium|Code - OSS)$"))}
+        elif ($c | test("^(code|Code|code-oss|VSCodium|codium|com\\.microsoft\\.VSCode)$")) then {app: "VS Code", icon: $g_code, title: ($t | strip("( - )?(Visual Studio Code|VSCodium|Code - OSS)$"))}
         elif ($c | test("^(cursor|Cursor)$")) then {app: "Cursor", icon: $g_code, title: ($t | strip("( - )?Cursor$"))}
         elif ($c | test("Spotify"; "i")) then {app: "Spotify", icon: $g_spotify, title: (if ($t | test("^Spotify( Premium| Free)?$")) then "" else $t end)}
         elif ($c | test("^Slack$"; "i")) then {app: "Slack", icon: $g_slack, title: ($t | strip(" - Slack$"))}
@@ -164,6 +384,24 @@ jq -n \
     # so "floating" says nothing there.
     def state:
       if .floating and ((.workspace.name // "") | startswith("special:") | not) then "floating" else "" end;
+    # A dialog: a floating window that is a file picker (xdg-desktop-portal) or
+    # belongs to an app that also has a normal window open (the VS Code "save
+    # changes?" box). It can block that app while hidden behind it or off screen,
+    # so it is marked and never dimmed.
+    def is_dialog:
+      state == "floating"
+      and (((.class // "") | test("portal"; "i"))
+           or (.pid as $p | .address as $a | .class as $cl
+               | any($clients[]; .pid == $p and .address != $a
+                    # Chromium web apps all share one process: only the same app counts.
+                    and (($cl | test("^(chrome|brave)-.*-Default$") | not) or .class == $cl) and .mapped and (.floating | not))));
+    def describe_window:
+      if is_dialog then
+        describe as $d
+        | {app: "Dialog", icon: $d.icon,
+           title: (if (.class // "") | test("portal"; "i") then $d.title
+                   else [$d.app, $d.title] | map(select(. != "")) | join(" · ") end)}
+      else describe end;
     # Visible = not covered by a fullscreen/maximized window and overlapping its
     # monitor (the scrolling layout pushes columns off the edge).
     def on_screen($full):
@@ -171,6 +409,12 @@ jq -n \
       | (if $full and .fullscreen == 0 and (.pinned | not) then false else true end)
         and ($m == null or (.at[0] < $m.x + $m.w and .at[0] + .size[0] > $m.x
                             and .at[1] < $m.y + $m.h and .at[1] + .size[1] > $m.y));
+    # A drop-down whose key runs a script we cannot see into: a bind described
+    # as a drop-down (or quake) that names the workspace, "Drop-down terminal".
+    def dropdown_keys:
+      ltrimstr("special:") as $n
+      | first($binds[] | select((.desc | test("drop-?down|quake"; "i"))
+                               and (.desc | ascii_downcase | test("\\b" + $n + "\\b"))) | .keys) // null;
     def group_title:
       if . == "special:scratchpad" then "Scratchpad"
       elif startswith("special:") then (ltrimstr("special:") | titlecase)
@@ -183,9 +427,13 @@ jq -n \
         .[0].workspace as $ws
         | ($wsinfo[$ws.name] // {}) as $info
         | {
-            key: (if $ws.id > 0 and $ws.id < 10 then ($ws.id | tostring) else "" end),
-            shortcut: ($shortcuts[if $ws.id > 0 then ($ws.id | tostring) else $ws.name end] // ""),
-            title: ($ws.name | group_title),
+            key: (if ($ws | pmws) then ($ws.id | slot | if . < 10 then tostring else "" end)
+                  elif $ws.id > 0 and $ws.id < 10 then ($ws.id | tostring) else "" end),
+            shortcut: (if ($ws | pmws) then $shortcuts[$ws.id | slot | tostring] // ""
+                       else $shortcuts[if $ws.id > 0 then ($ws.id | tostring) else $ws.name end]
+                         // (if $ws.id < 0 then $ws.name | dropdown_keys else null end) // "" end),
+            workspace: $ws.name,
+            title: (if ($ws | pmws) then "Workspace \($ws.id | slot)" else ($ws.name | group_title) end),
             # Special workspaces open on whichever monitor has focus, so the one
             # they were last shown on means nothing.
             monitor: (if $ws.id > 0 then $mon[.[0].monitor | tostring] // "" else "" end),
@@ -193,19 +441,66 @@ jq -n \
             current: ($ws.id == $activews),
             empty: false,
             order: (if $ws.id < 0 then 1000 - $ws.id else $ws.id end),
-            windows: (sort_by(.at[0], .at[1]) | map(. as $w | describe + {
-              address: $w.address, state: ($w | state),
+            windows: (sort_by(.at[0], .at[1]) | map(. as $w | describe_window + {
+              address: $w.address, state: (if $w | is_dialog then "dialog" else $w | state end),
+              class: ((($w.class // "") + " " + ($w.initialClass // "")) | ascii_downcase),
               onScreen: ($w | on_screen($info.hasfullscreen // false))}))
           })
     # Hyprland drops empty workspaces; fill the gaps up to the highest numbered
-    # one in use. Named workspaces get high ids, so they do not count.
-    | . as $used
-    | ([$clients[] | select(.mapped) | .workspace | select(.id > 0 and .name == (.id | tostring)) | .id] | max // 0) as $top
-    | ($used | map(.order)) as $have
-    | . + [range(1; $top) | select(. as $i | $have | index($i) | not) | {
-        key: (if . < 10 then tostring else "" end), shortcut: ($shortcuts[tostring] // ""),
-        title: "Workspace \(.)", monitor: ($rulemon[tostring] // ""), layout: "", current: false, empty: true, order: ., windows: []
-      }]
+    # one in use (per monitor with per-monitor workspaces). Named workspaces get
+    # high ids, so they do not count.
+    | if $pm then
+        . + ([$clients[] | select(.mapped) | .workspace | select(pmws) | .id] | unique | group_by(block)
+             | map((.[0] | block) as $b | map(slot) as $have | ($have | max) as $top
+                   | [range(1; $top) | select(. as $s | $have | index($s) | not) | ($b * 10 + .) as $id | {
+                       key: (if . < 10 then tostring else "" end), shortcut: ($shortcuts[tostring] // ""),
+                       workspace: ($id | tostring), title: "Workspace \(.)",
+                       monitor: ($mon[$blockmon[$b | tostring] // ""] // ""),
+                       layout: "", current: false, empty: true, order: $id, windows: []
+                     }])
+             | add // [])
+      else
+        . as $used
+        | ([$clients[] | select(.mapped) | .workspace | select(.id > 0 and .name == (.id | tostring)) | .id] | max // 0) as $top
+        | ($used | map(.order)) as $have
+        | . + [range(1; $top) | select(. as $i | $have | index($i) | not) | {
+            key: (if . < 10 then tostring else "" end), shortcut: ($shortcuts[tostring] // ""),
+            workspace: tostring, title: "Workspace \(.)", monitor: ($rulemon[tostring] // ""), layout: "", current: false, empty: true, order: ., windows: []
+          }]
+      end
     | sort_by(.order)
-  )}
+  ),
+  # Where the overlay can send a window or a launched app: the numbered
+  # workspaces (in use, given a monitor by a rule, or with a shortcut) and the
+  # scratchpad. Other special workspaces are drop-downs for one app each.
+  targets: (
+    if $pm then
+      # Per-monitor: slots on the focused monitor take their digit; workspaces
+      # in use on other monitors are there to click, named by monitor.
+      (first($monitors[] | select(.focused)) // $monitors[0]) as $fm
+      | ($blockmon | to_entries | map(select(.value == ($fm.id | tostring))) | first.key // "0" | tonumber) as $fb
+      | ([$clients[] | select(.mapped) | .workspace | select(pmws) | .id] | unique) as $inuse
+      | (($inuse | map(select(block == $fb) | slot))
+         + ($shortcuts | keys | map(select(test("^[0-9]+$")) | tonumber))
+         | map(select(. > 0 and . < 10)) | unique
+         | map(($fb * 10 + .) as $id | {
+             key: tostring, workspace: ($id | tostring), title: "Workspace \(.)",
+             monitor: ($mon[$fm.id | tostring] // "")}))
+      + ($inuse | map(select(block != $fb)) | map(. as $id | ($mon[$blockmon[$id | block | tostring] // ""] // "") as $m | {
+             key: "", workspace: ($id | tostring), title: "Workspace \($id | slot)", monitor: $m,
+             label: ((if $m == "" then "Workspace" else $m end) + " \($id | slot)")}))
+    else
+    ([$clients[] | select(.mapped) | .workspace | select(.id > 0 and .id < 10 and .name == (.id | tostring)) | .id]
+     + ($rulemon | keys | map(tonumber))
+     + ($shortcuts | keys | map(select(test("^[0-9]+$")) | tonumber))
+     | map(select(. > 0 and . < 10)) | unique
+     | map(tostring as $k | {
+         key: $k, workspace: $k, title: "Workspace \($k)",
+         monitor: (first($clients[] | select(.mapped and .workspace.name == $k) | $mon[.monitor | tostring]) // $rulemon[$k] // "")
+       }))
+    end
+    + (if $shortcuts["special:scratchpad"] or any($clients[]; .workspace.name == "special:scratchpad")
+       then [{key: "S", workspace: "special:scratchpad", title: "Scratchpad", monitor: ""}] else [] end)
+  ),
+  binds: $binds}
 '

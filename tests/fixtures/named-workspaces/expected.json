@@ -3,6 +3,7 @@
     {
       "key": "1",
       "shortcut": "",
+      "workspace": "1",
       "title": "Workspace 1",
       "monitor": "",
       "layout": "",
@@ -14,6 +15,7 @@
     {
       "key": "2",
       "shortcut": "",
+      "workspace": "2",
       "title": "Workspace 2",
       "monitor": "",
       "layout": "",
@@ -25,6 +27,7 @@
     {
       "key": "3",
       "shortcut": "",
+      "workspace": "3",
       "title": "Workspace 3",
       "monitor": "",
       "layout": "",
@@ -36,6 +39,7 @@
     {
       "key": "4",
       "shortcut": "",
+      "workspace": "4",
       "title": "Workspace 4",
       "monitor": "",
       "layout": "",
@@ -47,6 +51,7 @@
     {
       "key": "5",
       "shortcut": "",
+      "workspace": "5",
       "title": "Workspace 5",
       "monitor": "",
       "layout": "",
@@ -58,6 +63,7 @@
     {
       "key": "6",
       "shortcut": "",
+      "workspace": "6",
       "title": "Workspace 6",
       "monitor": "",
       "layout": "",
@@ -69,6 +75,7 @@
     {
       "key": "7",
       "shortcut": "",
+      "workspace": "7",
       "title": "Workspace 7",
       "monitor": "",
       "layout": "",
@@ -80,6 +87,7 @@
     {
       "key": "8",
       "shortcut": "",
+      "workspace": "8",
       "title": "Workspace 8",
       "monitor": "",
       "layout": "",
@@ -91,6 +99,7 @@
     {
       "key": "9",
       "shortcut": "",
+      "workspace": "9",
       "title": "Workspace 9",
       "monitor": "",
       "layout": "",
@@ -102,6 +111,7 @@
     {
       "key": "",
       "shortcut": "",
+      "workspace": "10",
       "title": "Workspace 10",
       "monitor": "",
       "layout": "",
@@ -113,6 +123,7 @@
     {
       "key": "",
       "shortcut": "",
+      "workspace": "11",
       "title": "Workspace 11",
       "monitor": "",
       "layout": "",
@@ -124,6 +135,7 @@
     {
       "key": "",
       "shortcut": "",
+      "workspace": "12",
       "title": "Workspace 12",
       "monitor": "Laptop",
       "layout": "master",
@@ -137,6 +149,7 @@
           "title": "a",
           "address": "0x1",
           "state": "",
+          "class": "foot ",
           "onScreen": true
         }
       ]
@@ -144,6 +157,7 @@
     {
       "key": "",
       "shortcut": "",
+      "workspace": "dev",
       "title": "Workspace dev",
       "monitor": "Laptop",
       "layout": "dwindle",
@@ -157,6 +171,7 @@
           "title": "b",
           "address": "0x2",
           "state": "",
+          "class": "foot ",
           "onScreen": true
         }
       ]
@@ -164,6 +179,7 @@
     {
       "key": "",
       "shortcut": "",
+      "workspace": "special:magic",
       "title": "Magic",
       "monitor": "",
       "layout": "",
@@ -177,9 +193,12 @@
           "title": "c",
           "address": "0x3",
           "state": "",
+          "class": "foot ",
           "onScreen": true
         }
       ]
     }
-  ]
+  ],
+  "targets": [],
+  "binds": []
 }

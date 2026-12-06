@@ -1,0 +1,192 @@
+[
+  {
+    "address": "0x0001",
+    "mapped": true,
+    "workspace": {
+      "id": 1,
+      "name": "1"
+    },
+    "monitor": 0,
+    "at": [
+      0,
+      0
+    ],
+    "size": [
+      1410,
+      940
+    ],
+    "class": "foot",
+    "title": "tmux",
+    "pid": 500,
+    "floating": false,
+    "fullscreen": 0,
+    "pinned": false
+  },
+  {
+    "address": "0x0002",
+    "mapped": true,
+    "workspace": {
+      "id": 1,
+      "name": "1"
+    },
+    "monitor": 0,
+    "at": [
+      0,
+      0
+    ],
+    "size": [
+      1410,
+      940
+    ],
+    "class": "brave-browser",
+    "title": "Inbox - Brave",
+    "pid": 1002,
+    "floating": false,
+    "fullscreen": 1,
+    "pinned": false
+  },
+  {
+    "address": "0x0003",
+    "mapped": true,
+    "workspace": {
+      "id": 3,
+      "name": "3"
+    },
+    "monitor": 0,
+    "at": [
+      0,
+      0
+    ],
+    "size": [
+      1000,
+      940
+    ],
+    "class": "code",
+    "title": "window-list - whereabouts - Visual Studio Code",
+    "pid": 1003,
+    "floating": false,
+    "fullscreen": 0,
+    "pinned": false
+  },
+  {
+    "address": "0x0004",
+    "mapped": true,
+    "workspace": {
+      "id": 3,
+      "name": "3"
+    },
+    "monitor": 0,
+    "at": [
+      1500,
+      0
+    ],
+    "size": [
+      1000,
+      940
+    ],
+    "class": "chromium",
+    "title": "Docs - Chromium",
+    "pid": 1004,
+    "floating": false,
+    "fullscreen": 0,
+    "pinned": false
+  },
+  {
+    "address": "0x0005",
+    "mapped": true,
+    "workspace": {
+      "id": -98,
+      "name": "special:scratchpad"
+    },
+    "monitor": 0,
+    "at": [
+      200,
+      100
+    ],
+    "size": [
+      1000,
+      700
+    ],
+    "class": "Spotify",
+    "title": "Spotify Premium",
+    "pid": 1005,
+    "floating": true,
+    "fullscreen": 0,
+    "pinned": false
+  },
+  {
+    "address": "0x0006",
+    "mapped": true,
+    "workspace": {
+      "id": 3,
+      "name": "3"
+    },
+    "monitor": 0,
+    "at": [
+      400,
+      1200
+    ],
+    "size": [
+      600,
+      235
+    ],
+    "class": "com.microsoft.VSCode",
+    "title": "Visual Studio Code",
+    "pid": 1003,
+    "floating": true,
+    "fullscreen": 0,
+    "pinned": false,
+    "initialClass": "com.microsoft.VSCode",
+    "initialTitle": "Visual Studio Code"
+  },
+  {
+    "address": "0x0007",
+    "mapped": true,
+    "workspace": {
+      "id": 3,
+      "name": "3"
+    },
+    "monitor": 0,
+    "at": [
+      300,
+      200
+    ],
+    "size": [
+      875,
+      600
+    ],
+    "class": "xdg-desktop-portal-gtk",
+    "title": "Open File",
+    "pid": 2000,
+    "floating": true,
+    "fullscreen": 0,
+    "pinned": false,
+    "initialClass": "xdg-desktop-portal-gtk",
+    "initialTitle": "Open File"
+  },
+  {
+    "address": "0x0008",
+    "mapped": true,
+    "workspace": {
+      "id": 3,
+      "name": "3"
+    },
+    "monitor": 0,
+    "at": [
+      100,
+      100
+    ],
+    "size": [
+      400,
+      600
+    ],
+    "class": "org.gnome.Calculator",
+    "title": "Calculator",
+    "pid": 2001,
+    "floating": true,
+    "fullscreen": 0,
+    "pinned": false,
+    "initialClass": "org.gnome.Calculator",
+    "initialTitle": "Calculator"
+  }
+]

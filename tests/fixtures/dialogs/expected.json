@@ -1,0 +1,154 @@
+{
+  "groups": [
+    {
+      "key": "1",
+      "shortcut": "SUPER + 1",
+      "workspace": "1",
+      "title": "Workspace 1",
+      "monitor": "Laptop",
+      "layout": "dwindle",
+      "current": true,
+      "empty": false,
+      "order": 1,
+      "windows": [
+        {
+          "app": "tmux",
+          "icon": "",
+          "title": "work · 3 windows",
+          "address": "0x0001",
+          "state": "",
+          "class": "foot ",
+          "onScreen": false
+        },
+        {
+          "app": "Brave",
+          "icon": "󰖟",
+          "title": "Inbox",
+          "address": "0x0002",
+          "state": "",
+          "class": "brave-browser ",
+          "onScreen": true
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "shortcut": "",
+      "workspace": "2",
+      "title": "Workspace 2",
+      "monitor": "",
+      "layout": "",
+      "current": false,
+      "empty": true,
+      "order": 2,
+      "windows": []
+    },
+    {
+      "key": "3",
+      "shortcut": "",
+      "workspace": "3",
+      "title": "Workspace 3",
+      "monitor": "Laptop",
+      "layout": "scrolling",
+      "current": false,
+      "empty": false,
+      "order": 3,
+      "windows": [
+        {
+          "app": "VS Code",
+          "icon": "󰨞",
+          "title": "window-list - whereabouts",
+          "address": "0x0003",
+          "state": "",
+          "class": "code ",
+          "onScreen": true
+        },
+        {
+          "app": "Calculator",
+          "icon": "󰣆",
+          "title": "Calculator",
+          "address": "0x0008",
+          "state": "floating",
+          "class": "org.gnome.calculator org.gnome.calculator",
+          "onScreen": true
+        },
+        {
+          "app": "Dialog",
+          "icon": "󰣆",
+          "title": "Open File",
+          "address": "0x0007",
+          "state": "dialog",
+          "class": "xdg-desktop-portal-gtk xdg-desktop-portal-gtk",
+          "onScreen": true
+        },
+        {
+          "app": "Dialog",
+          "icon": "󰨞",
+          "title": "VS Code",
+          "address": "0x0006",
+          "state": "dialog",
+          "class": "com.microsoft.vscode com.microsoft.vscode",
+          "onScreen": false
+        },
+        {
+          "app": "Chromium",
+          "icon": "",
+          "title": "Docs",
+          "address": "0x0004",
+          "state": "",
+          "class": "chromium ",
+          "onScreen": false
+        }
+      ]
+    },
+    {
+      "key": "",
+      "shortcut": "SUPER + S",
+      "workspace": "special:scratchpad",
+      "title": "Scratchpad",
+      "monitor": "",
+      "layout": "",
+      "current": false,
+      "empty": false,
+      "order": 1098,
+      "windows": [
+        {
+          "app": "Spotify",
+          "icon": "",
+          "title": "",
+          "address": "0x0005",
+          "state": "",
+          "class": "spotify ",
+          "onScreen": true
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "key": "1",
+      "workspace": "1",
+      "title": "Workspace 1",
+      "monitor": "Laptop"
+    },
+    {
+      "key": "3",
+      "workspace": "3",
+      "title": "Workspace 3",
+      "monitor": "Laptop"
+    },
+    {
+      "key": "4",
+      "workspace": "4",
+      "title": "Workspace 4",
+      "monitor": ""
+    },
+    {
+      "key": "S",
+      "workspace": "special:scratchpad",
+      "title": "Scratchpad",
+      "monitor": ""
+    }
+  ],
+  "binds": []
+}

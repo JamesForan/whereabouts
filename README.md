@@ -12,9 +12,11 @@ Made for the moment a window you were just using seems to have vanished: it's be
 - Each workspace header shows its monitor, its layout (dwindle or scrolling), and the shortcut that takes you there, including special workspaces toggled by a script (`special-toggle <name>`, `quake-app <name>`).
 - Windows you can't currently see are dimmed: covered by a fullscreen or maximized window, or scrolled off the edge of the screen.
 - Empty workspaces between used ones show as dimmed "empty" lines, so the numbering never skips.
+- Works with Omarchy 4.5's per-monitor workspaces: each screen's workspaces are listed as its own 1–10, labelled with the screen, with the SUPER + number that reaches them from that screen.
 - Terminals running tmux show the session name and how many tmux windows it has.
 - Updates live while open. Change a layout, move windows or switch workspace with your usual shortcuts and the list follows.
 - Start typing to filter: "ample" leaves just Amplenote, "brave yt" finds the Brave window on YouTube. Every word has to appear in the app, window title, workspace name or monitor. Enter goes to the first match.
+- Below the windows, the search also offers your keybindings by description ("Shortcuts": "notes" finds a drop-down that isn't open, "quick" finds 1Password Quick Access) and installed apps ("Open", ranked as in the Omarchy menu). Enter runs or launches them, so the list doubles as a launcher.
 - Number keys show a single workspace.
 - Uses the menu colours and font of your current Omarchy theme.
 
@@ -58,12 +60,14 @@ omarchy-shell shell toggle jamesforan.whereabouts '{"query": "ample"}'
 
 | Key | Action |
 | --- | --- |
-| Letters, words | Filter windows by app, title, workspace or monitor |
+| Letters, words | Filter windows by app, title, workspace or monitor; also lists matching shortcuts and apps |
 | Backspace | Delete the last letter (with nothing typed: show all workspaces) |
-| 1–9 | Show only that workspace (before you've typed any letters) |
+| 1–9 | Show only that workspace (on every screen, with per-monitor workspaces) (before you've typed any letters). Text typed after it searches that workspace, or everything when nothing there matches ("1password") |
 | 0 | Show all workspaces again |
-| ↑ ↓, Tab, Ctrl+J/K, Ctrl+N/P | Move between windows |
-| Enter, click | Go to that window |
+| ↑ ↓, Tab, Ctrl+J/K, Ctrl+N/P | Move between rows |
+| Enter, click | Go to that window, run that shortcut or open that app |
+| Shift+Enter | Send the window, app, or app-launching shortcut (YouTube, ChatGPT…) somewhere: press a workspace number, or S for the scratchpad, and you stay where you are. With per-monitor workspaces the numbers are the focused screen's; click a chip to send to another screen's workspace. Apps and those shortcuts are moved as their window appears; other shortcuts just run |
+| Ctrl+Shift+Enter | The same, and go there with it |
 | Esc | Clear the search, then the workspace filter, then close |
 | Click outside the card, on any monitor | Close |
 | Your toggle key | Close |
@@ -73,7 +77,7 @@ Going to a dimmed window brings it into view: it takes over from a maximized win
 ## Notes
 
 - Browsers only tell the compositor the active tab's title, so tab counts aren't shown.
-- Shortcut hints come from Omarchy's keybinding list (`omarchy menu keybindings --print`). A special workspace you open with your own script won't have one.
+- Shortcut hints come from Omarchy's keybinding list (`omarchy menu keybindings --print`). A special workspace toggled by your own script is found from the script's command line (`special-toggle <name>`, `quake-app <name>`) or, failing that, from a bind described as a drop-down that names the workspace ("Drop-down terminal").
 - Window rows use Nerd Font icons for common apps (browsers, VS Code, terminals, Spotify, Slack, file managers) and a generic icon for the rest.
 - This plugin runs inside the Omarchy Shell process. Review the source before installing any plugin.
 

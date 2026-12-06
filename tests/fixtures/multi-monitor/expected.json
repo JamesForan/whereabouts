@@ -3,6 +3,7 @@
     {
       "key": "1",
       "shortcut": "",
+      "workspace": "1",
       "title": "Workspace 1",
       "monitor": "Laptop",
       "layout": "dwindle",
@@ -16,6 +17,7 @@
           "title": "Downloads",
           "address": "0x0009",
           "state": "",
+          "class": "org.gnome.nautilus ",
           "onScreen": true
         }
       ]
@@ -23,6 +25,7 @@
     {
       "key": "2",
       "shortcut": "",
+      "workspace": "2",
       "title": "Workspace 2",
       "monitor": "Dell U2720Q",
       "layout": "dwindle",
@@ -36,6 +39,7 @@
           "title": "",
           "address": "0x000a",
           "state": "",
+          "class": "code ",
           "onScreen": true
         }
       ]
@@ -43,6 +47,7 @@
     {
       "key": "3",
       "shortcut": "",
+      "workspace": "3",
       "title": "Workspace 3",
       "monitor": "Dell P2419H",
       "layout": "dwindle",
@@ -56,6 +61,7 @@
           "title": "htop",
           "address": "0x000b",
           "state": "",
+          "class": "alacritty ",
           "onScreen": true
         }
       ]
@@ -63,6 +69,7 @@
     {
       "key": "4",
       "shortcut": "",
+      "workspace": "4",
       "title": "Workspace 4",
       "monitor": "ASUS",
       "layout": "dwindle",
@@ -76,6 +83,7 @@
           "title": "Shopping",
           "address": "0x000c",
           "state": "",
+          "class": "org.example.notes ",
           "onScreen": true
         }
       ]
@@ -83,6 +91,7 @@
     {
       "key": "5",
       "shortcut": "",
+      "workspace": "5",
       "title": "Workspace 5",
       "monitor": "DP-3",
       "layout": "dwindle",
@@ -96,9 +105,43 @@
           "title": "nvim",
           "address": "0x000d",
           "state": "",
+          "class": "kitty ",
           "onScreen": true
         }
       ]
     }
-  ]
+  ],
+  "targets": [
+    {
+      "key": "1",
+      "workspace": "1",
+      "title": "Workspace 1",
+      "monitor": "Laptop"
+    },
+    {
+      "key": "2",
+      "workspace": "2",
+      "title": "Workspace 2",
+      "monitor": "Dell U2720Q"
+    },
+    {
+      "key": "3",
+      "workspace": "3",
+      "title": "Workspace 3",
+      "monitor": "Dell P2419H"
+    },
+    {
+      "key": "4",
+      "workspace": "4",
+      "title": "Workspace 4",
+      "monitor": "ASUS"
+    },
+    {
+      "key": "5",
+      "workspace": "5",
+      "title": "Workspace 5",
+      "monitor": "DP-3"
+    }
+  ],
+  "binds": []
 }
